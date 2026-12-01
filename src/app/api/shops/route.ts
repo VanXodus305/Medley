@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import mongoose from "mongoose";
 import Shop from "@/models/Shop";
 import ShopMedicine from "@/models/ShopMedicine";
+import User from "@/models/User";
 
 interface ShopDoc {
   _id: string;
@@ -34,7 +35,7 @@ export async function GET(request: NextRequest) {
     const skip = Math.max(parseInt(searchParams.get("skip") || "0"), 0);
 
     const shops = (await Shop.find({})
-      .populate("owner", "name")
+      .populate({ path: "owner", select: "name", model: User })
       .lean()
       .skip(skip)
       .limit(limit)) as unknown as ShopDoc[];
