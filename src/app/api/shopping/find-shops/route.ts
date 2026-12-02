@@ -165,7 +165,7 @@ Format your response in JSON with this structure:
 `;
 
     const ai = new GoogleGenAI({ apiKey });
-    const model = "gemini-3.1-flash-lite";
+    const model = "gemini-3.5-flash-lite";
 
     const config = {
       responseMimeType: "application/json",
